@@ -1,0 +1,40 @@
+{
+  "Format": 1,
+  "Files": [
+    {
+      "Path": ".nojekyll",
+      "SHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "Size": 0
+    },
+    {
+      "Path": "404.html",
+      "SHA256": "2f186522f0b7bdc27c6c15d1cee8282aec5561cab7261697f75c954700c7cf0a",
+      "Size": 500
+    },
+    {
+      "Path": "assets/site.css",
+      "SHA256": "46313133bd25bd27778a573168b632fb44d753140360e9b312d84ee303346d86",
+      "Size": 7226
+    },
+    {
+      "Path": "blog/index.html",
+      "SHA256": "992b33f00baa5030428d25bd19bcd12aa6ede9586257575c86d0b2254ede2457",
+      "Size": 1624
+    },
+    {
+      "Path": "blog/post-5a8cb2e32023b2d5/index.html",
+      "SHA256": "1b25b095a32030ba9376d40b483389b50cb91ea75413961be1bde680881e6f68",
+      "Size": 2457
+    },
+    {
+      "Path": "index.html",
+      "SHA256": "0f6243fb26c0624cd431e81952f1546f9978be45f4cd41e7ad9c57b3d44ae03f",
+      "Size": 656
+    },
+    {
+      "Path": "projects/index.html",
+      "SHA256": "79ac1f62326355125c86beffcf87e0800859f75e6ae67c5948b884bce6ebeccf",
+      "Size": 448
+    }
+  ]
+}
