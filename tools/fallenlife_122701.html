@@ -24,4 +24,80 @@ filters.forEach(id=>document.getElementById(id).addEventListener("change",()=>up
 document.getElementById("reset").addEventListener("click",()=>{if(confirm("確定清除所有已勾選的通關進度？")){checks.forEach(c=>c.checked=false);update();}});
 document.getElementById("export").addEventListener("click",()=>{let n=0;const out=md.replace(/^- \[ \]/gm,()=>checks[n++].checked?"- [x]":"- [ ]");const blob=new Blob([out],{type:"text/markdown;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="POE2-全職業通用-六章快速通關-我的進度.md";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
 update(false);
-</script></body></html>
+</script><style>body:has(>.fl-experience-bg){isolation:isolate;min-height:100vh}.fl-experience-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:var(--fl-bg-color,#10131b)}.fl-bg-gradient,.fl-bg-video,.fl-bg-stars,.fl-bg-particles,.fl-bg-meteors{background:linear-gradient(140deg,var(--fl-bg-color),var(--fl-bg-color2))}.fl-bg-media,.fl-bg-motion,.fl-bg-overlay{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.fl-bg-media,.fl-bg-motion{opacity:var(--fl-bg-opacity,1)}.fl-bg-overlay{background:#000;opacity:var(--fl-bg-overlay,0)}.fl-bg-stars .fl-bg-motion{background-image:radial-gradient(circle,#fff 1px,transparent 2px),radial-gradient(circle,#d9ecff 1px,transparent 2px);background-size:77px 91px,151px 131px;background-position:0 0,31px 55px;animation:fl-stars var(--fl-bg-time) linear infinite}.fl-bg-particles .fl-bg-motion{background-image:radial-gradient(circle,#dce6ff80 2px,transparent 4px),radial-gradient(circle,#bdefff80 3px,transparent 5px);background-size:130px 120px,180px 170px;animation:fl-particles var(--fl-bg-time) ease-in-out infinite alternate}.fl-bg-meteors .fl-bg-motion{background-image:linear-gradient(135deg,transparent 46%,#fff 49%,transparent 52%);background-size:190px 67px;mask-image:linear-gradient(to bottom,#000 0%,transparent 70%);animation:fl-meteors var(--fl-bg-time) linear infinite}@keyframes fl-stars{to{background-position:77px 91px,182px 186px}}@keyframes fl-particles{to{background-position:0 -110px,90px -170px}}@keyframes fl-meteors{to{background-position:190px 134px}}.fl-music-player{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));right:max(12px,env(safe-area-inset-right));z-index:1000;display:inline-flex;align-items:center;max-width:calc(100vw - 24px);color:CanvasText;background:Canvas;border-radius:9px}.fl-music-player.fl-music-inline{position:static;z-index:auto;color:inherit;background:transparent;align-self:flex-end}.fl-music-toggle{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:.45em;min-height:44px;min-width:44px;max-width:100%;padding:.35rem .8rem;line-height:1.3;font-size:.8rem;font-weight:600;font-family:inherit;letter-spacing:.025em;white-space:nowrap;color:inherit;background:transparent;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 48%,transparent);border-radius:9px;cursor:pointer;touch-action:manipulation}.fl-music-toggle[aria-pressed=true]{background:color-mix(in srgb,currentColor 12%,transparent);border-color:currentColor}.fl-music-toggle:hover{background:color-mix(in srgb,currentColor 18%,transparent)}.fl-music-toggle:focus-visible{outline:2px solid currentColor;outline-offset:3px}.fl-music-toggle [data-fl-music-icon]{font-size:1.05em;line-height:1}.fl-music-player [hidden]{display:none!important}.fl-music-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:650px){.fl-music-player.fl-music-inline{align-self:flex-start}.fl-music-toggle{min-height:44px}}.fl-experience-bg video{display:block}@media(prefers-reduced-motion:reduce),(max-width:600px){.fl-bg-motion{animation:none!important}.fl-experience-bg video{display:none}}</style><div class="fl-experience-bg fl-bg-image" aria-hidden="true" style="--fl-bg-color:#5d2c63;--fl-bg-color2:#25395a;--fl-bg-opacity:0.87;--fl-bg-overlay:0.52;--fl-bg-time:12.00s"><div class="fl-bg-motion"></div><img class="fl-bg-media" src="../assets/media/5e4344fbb1fe548dafd192cfec9f590f1ccde10cd9b067f164c05cacf089a5b9.gif" alt=""><div class="fl-bg-overlay"></div></div><script>(()=>{
+ const video=document.querySelector("video.fl-bg-video");
+ if(video){
+  const q=matchMedia("(prefers-reduced-motion: reduce), (max-width: 600px)");
+  function update(){if(q.matches){video.pause();video.removeAttribute("src");video.load()}else if(!video.src||!video.getAttribute("src")){video.hidden=false;video.setAttribute("src",video.dataset.src);video.muted=true;video.defaultMuted=true;video.playbackRate=Number(video.dataset.rate)||1;video.play().catch(()=>{video.hidden=true})}}
+  update();q.addEventListener?.("change",update);
+ }
+ const player=document.querySelector(".fl-music-player");if(!player)return;
+ const audio=player.querySelector("audio"),toggle=player.querySelector("[data-fl-music-toggle]"),
+  icon=player.querySelector("[data-fl-music-icon]"),text=player.querySelector("[data-fl-music-text]"),status=player.querySelector("[data-fl-music-status]");
+ const tracks=Array.from(player.querySelectorAll("[data-fl-track]"));
+ if(!audio||!toggle||!icon||!text||!status||tracks.length===0)return;
+ // Native pages keep the same footer-right location as the small legacy control.
+ // Imported documents without a native footer retain the compact floating fallback.
+ const footer=document.querySelector("footer.site-footer .footer-right");
+ if(footer){footer.append(player);player.classList.add("fl-music-inline")}
+ const key="fallenlife.music.v2."+tracks.map(t=>t.dataset.id).join(".");
+ let old={};try{old=JSON.parse(sessionStorage.getItem(key)||"{}")||{}}catch{}
+ const shuffle=player.dataset.shuffle==="true",loop=["none","one","all"].includes(player.dataset.loop)?player.dataset.loop:"none";
+ const indices=tracks.map((_,i)=>i),idIndex=id=>tracks.findIndex(t=>t.dataset.id===id);
+ let index=idIndex(old.track),seek=Number.isFinite(old.time)?Math.max(0,old.time):0;
+ let order=Array.isArray(old.order)&&old.shuffle===shuffle?old.order.map(idIndex):[];
+ if(order.length!==tracks.length||new Set(order).size!==tracks.length||order.some(i=>i<0)){order=shuffle?shuffled(indices):indices.slice()}
+ if(index<0){index=order[0];seek=0}
+ let loaded=false,requested=false,started=old.started===true,generation=0;
+ audio.volume=Math.max(0,Math.min(1,Number(player.dataset.volume)/100||0));
+ audio.loop=loop==="one";
+ function shuffled(list){let copy=list.slice();for(let i=copy.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]]}return copy}
+ function draw(playing,message){
+  toggle.removeAttribute("aria-busy");toggle.setAttribute("aria-pressed",String(playing));icon.textContent=playing?"🔊":"🔇";text.textContent=playing?"BGM ON":"BGM OFF";
+  if(message){status.textContent=message;toggle.title=message}
+ }
+ function store(){
+  try{sessionStorage.setItem(key,JSON.stringify({track:tracks[index].dataset.id,time:!loaded||audio.readyState===0?(seek||0):Number.isFinite(audio.currentTime)?audio.currentTime:0,started,playing:requested&&started,shuffle,order:order.map(i=>tracks[i].dataset.id)}))}catch{}
+ }
+ function loadTrack(){
+  if(loaded)return;audio.src=tracks[index].dataset.src;audio.loop=loop==="one";loaded=true;
+ }
+ function start(){
+  requested=true;toggle.setAttribute("aria-busy","true");const attempt=++generation;loadTrack();
+  if(audio.ended){try{audio.currentTime=0}catch{}}
+  try{
+   const promise=audio.play();
+   if(promise&&typeof promise.catch==="function")promise.catch(()=>{if(attempt!==generation)return;requested=false;draw(false,status.dataset.blocked);store()});
+  }catch{if(attempt===generation){requested=false;draw(false,status.dataset.blocked);store()}}
+ }
+ function stop(message){
+  requested=false;++generation;audio.pause();draw(false,message||status.dataset.paused);store();
+ }
+ audio.addEventListener("loadedmetadata",()=>{
+  if(seek>0){try{audio.currentTime=Math.min(seek,Number.isFinite(audio.duration)?audio.duration:seek)}catch{}seek=0}
+ });
+ audio.addEventListener("playing",()=>{
+  if(!requested){audio.pause();return}
+  started=true;draw(true,status.dataset.playing);store()
+ });
+ audio.addEventListener("pause",()=>{
+  if(audio.ended&&requested)return;
+  if(!audio.paused)return;requested=false;++generation;draw(false,status.dataset.paused);store()
+ });
+ audio.addEventListener("timeupdate",store);
+ audio.addEventListener("error",()=>{requested=false;++generation;draw(false,status.dataset.blocked);loaded=false;store()});
+ audio.addEventListener("ended",()=>{
+  if(!requested)return;
+  let n=order.indexOf(index)+1;
+  if(n>=order.length){
+   if(loop!=="all"){index=order[0];seek=0;loaded=false;stop(status.dataset.resume);return}
+   if(shuffle&&tracks.length>1){order=shuffled(indices);if(order[0]===index){[order[0],order[1]]=[order[1],order[0]]}}n=0;
+  }
+  index=order[n];seek=0;loaded=false;start();
+ });
+ toggle.addEventListener("click",()=>{if(requested)stop();else start()});
+ addEventListener("pagehide",store);
+ // New visitors remain silent. Resume is attempted only after explicit playback
+ // in this tab; browsers that block automatic playback leave the one toggle OFF.
+ if(old.playing===true&&started)start();
+})();</script></body></html>
