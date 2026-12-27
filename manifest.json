@@ -28,8 +28,8 @@
     },
     {
       "Path": "assets/site.css",
-      "SHA256": "55b9395a5143d67bd466bcdc534d0cff8e1e276169da6328c0fac3efa3293380",
-      "Size": 8995
+      "SHA256": "55779dee51695562028965e861c33faefdaeefe2bedc167e6aed1de9780469c7",
+      "Size": 10260
     },
     {
       "Path": "blog/index.html",
@@ -53,8 +53,8 @@
     },
     {
       "Path": "projects/index.html",
-      "SHA256": "501271f77541f1575177393de8da467d0e61fcb8380228b41d56415eb6f6b778",
-      "Size": 1582
+      "SHA256": "46222c170e58cab6678e68c52aabca7b8806478fbc2d23373f0437cec2d110d1",
+      "Size": 2522
     },
     {
       "Path": "robots.txt",
