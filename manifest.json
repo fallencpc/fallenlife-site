@@ -8,13 +8,13 @@
     },
     {
       "Path": "404.html",
-      "SHA256": "8309f687986d4f56a7c1cf18addbd49d237d326858d5fcd0ef4e11c8d2702b3a",
-      "Size": 1368
+      "SHA256": "353062669f6a6c5ffaa9fecef8591fc1cd3e7083177e3adab7b82b037f110ea0",
+      "Size": 6180
     },
     {
       "Path": "about.html",
-      "SHA256": "2f8a38749326ec7fa4dfefc929b26f889b0164abf850342f085add147e577ade",
-      "Size": 1695
+      "SHA256": "22e8097d2135b74efcc0e566ca77db1114bbeee32c201540ca9381dbbe1370b1",
+      "Size": 6507
     },
     {
       "Path": "about/index.html",
@@ -32,19 +32,24 @@
       "Size": 286967
     },
     {
+      "Path": "assets/media/d19ff4d0dc994dea39e463abd4f0a7c615c234c13b9d57067d867f714648c2b1.mp3",
+      "SHA256": "d19ff4d0dc994dea39e463abd4f0a7c615c234c13b9d57067d867f714648c2b1",
+      "Size": 2689080
+    },
+    {
       "Path": "assets/site.css",
-      "SHA256": "55779dee51695562028965e861c33faefdaeefe2bedc167e6aed1de9780469c7",
-      "Size": 10260
+      "SHA256": "e6f0122e061771cbc2fc493dcf097ef33a31344455628438c1d233d495800950",
+      "Size": 12749
     },
     {
       "Path": "blog/index.html",
-      "SHA256": "4cfa27213f9955f21e74233b4bdd1ef568a172bb0400cca771bdaa322f87ba50",
-      "Size": 2820
+      "SHA256": "ad5c1088fc75349491820e7194f7a5b55cb9ecce0980e823c33880d93aa3c1cc",
+      "Size": 7635
     },
     {
       "Path": "blog/post-5a8cb2e32023b2d5/index.html",
-      "SHA256": "fa9d51a8f3f371016b90084ca61f4e50391fa88516c12fbc1f289f78130de3b7",
-      "Size": 4273
+      "SHA256": "50ac7e338f6a1b3de0a061b86b789974152ec723420b7a7030045ab47ba3e80b",
+      "Size": 9101
     },
     {
       "Path": "favicon.ico",
@@ -53,18 +58,18 @@
     },
     {
       "Path": "index.html",
-      "SHA256": "8976f88a1ea02960c767a0d9565250f524b0c3eb95abfc9c88da1167437a12c4",
-      "Size": 1998
+      "SHA256": "4bf0bdf1ca3a2f42ca73d2487ada07d26a64bcf82ef7b4fa5b1862fdefee332d",
+      "Size": 6810
     },
     {
       "Path": "projects/fallenlife-static/index.html",
-      "SHA256": "5ee7b21879e3062ec8c824d3b82bb69322a400dc1adb1a9fa5b2be0b9827b94a",
-      "Size": 9282
+      "SHA256": "1fcca51d9872a0e3a6f384eb1f4b30023c526b73ad878a85939a070d2d33cff9",
+      "Size": 14110
     },
     {
       "Path": "projects/index.html",
-      "SHA256": "12bbd54a5966016ad5dad21bcd2da50dbd2affba3778d1e2af21aac1c578ac3c",
-      "Size": 7070
+      "SHA256": "d094f73f3f2df3af7cf45476f0ea5c86c24348e977b62b053c557f4420f86e3a",
+      "Size": 11885
     },
     {
       "Path": "robots.txt",
@@ -78,13 +83,13 @@
     },
     {
       "Path": "tools/fallenlife_122701.html",
-      "SHA256": "3e67fa03824ce7d3e024c779e7ef074ed59fb358476c3af0c6da099270658ee4",
-      "Size": 59798
+      "SHA256": "cdb7af71a52e9a0a2989babeae752da97a83c1e61bdc9fd676e0e99739a1d366",
+      "Size": 67116
     },
     {
       "Path": "tools/index.html",
-      "SHA256": "bdd3e157949ec743288ece7b143636c0667fa15e5c515adb4b9916d69f769cea",
-      "Size": 2977
+      "SHA256": "cdec38f06a4011ef860de894b0680ca5020f8b27e6e8d0fecab95ae20d2733ef",
+      "Size": 7792
     },
     {
       "Path": "tools/page-b82d7edf3d671978/index.html",
