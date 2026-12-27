@@ -8,33 +8,68 @@
     },
     {
       "Path": "404.html",
-      "SHA256": "2f186522f0b7bdc27c6c15d1cee8282aec5561cab7261697f75c954700c7cf0a",
-      "Size": 500
+      "SHA256": "8309f687986d4f56a7c1cf18addbd49d237d326858d5fcd0ef4e11c8d2702b3a",
+      "Size": 1368
+    },
+    {
+      "Path": "about.html",
+      "SHA256": "2f8a38749326ec7fa4dfefc929b26f889b0164abf850342f085add147e577ade",
+      "Size": 1695
+    },
+    {
+      "Path": "about/index.html",
+      "SHA256": "703a882e2c246911aeb5cd06054d1560ccc5a703d05014c69fadd01be4d87022",
+      "Size": 290
+    },
+    {
+      "Path": "assets/logo.png",
+      "SHA256": "66310fdc239368f33f8309904c8af3f3015e7e40332d3e6e9f0fb1ad7172df5f",
+      "Size": 344768
     },
     {
       "Path": "assets/site.css",
-      "SHA256": "46313133bd25bd27778a573168b632fb44d753140360e9b312d84ee303346d86",
-      "Size": 7226
+      "SHA256": "55b9395a5143d67bd466bcdc534d0cff8e1e276169da6328c0fac3efa3293380",
+      "Size": 8995
     },
     {
       "Path": "blog/index.html",
-      "SHA256": "992b33f00baa5030428d25bd19bcd12aa6ede9586257575c86d0b2254ede2457",
-      "Size": 1624
+      "SHA256": "4cfa27213f9955f21e74233b4bdd1ef568a172bb0400cca771bdaa322f87ba50",
+      "Size": 2820
     },
     {
       "Path": "blog/post-5a8cb2e32023b2d5/index.html",
-      "SHA256": "1b25b095a32030ba9376d40b483389b50cb91ea75413961be1bde680881e6f68",
-      "Size": 2457
+      "SHA256": "fa9d51a8f3f371016b90084ca61f4e50391fa88516c12fbc1f289f78130de3b7",
+      "Size": 4273
+    },
+    {
+      "Path": "favicon.ico",
+      "SHA256": "13d96494e76c3b0e995107a55a88e79a5cb36ba8ece8bc6b34394959ffb69b53",
+      "Size": 217258
     },
     {
       "Path": "index.html",
-      "SHA256": "0f6243fb26c0624cd431e81952f1546f9978be45f4cd41e7ad9c57b3d44ae03f",
-      "Size": 656
+      "SHA256": "8976f88a1ea02960c767a0d9565250f524b0c3eb95abfc9c88da1167437a12c4",
+      "Size": 1998
     },
     {
       "Path": "projects/index.html",
-      "SHA256": "79ac1f62326355125c86beffcf87e0800859f75e6ae67c5948b884bce6ebeccf",
-      "Size": 448
+      "SHA256": "501271f77541f1575177393de8da467d0e61fcb8380228b41d56415eb6f6b778",
+      "Size": 1582
+    },
+    {
+      "Path": "robots.txt",
+      "SHA256": "89122ab890c18959d2a58fcc9257e70319e3dfd3b2f55c81d2306a51a1176fb1",
+      "Size": 67
+    },
+    {
+      "Path": "sitemap.xml",
+      "SHA256": "b800f07f3a1ca70820f136e8adbd09c189b72a1c280696f6f31dbfc6f77f9762",
+      "Size": 553
+    },
+    {
+      "Path": "tools/index.html",
+      "SHA256": "319a209201182a38bc8bafc8154e32304d2d3d3e5c77a77f19af0c9245554bd3",
+      "Size": 2524
     }
   ]
 }
